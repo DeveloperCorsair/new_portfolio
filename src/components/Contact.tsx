@@ -25,7 +25,7 @@ export function Contact() {
 
   return (
     <footer className="contact" id="contato">
-      <div className="wrap">
+      <div className="wrap contact-inner">
         <h2>Vamos conversar?</h2>
         <a className="email" href={`mailto:${profile.email}`}>
           {profile.email}
@@ -34,10 +34,10 @@ export function Contact() {
           <button type="button" className="button button-primary" onClick={copyEmail}>
             {copy === 'copied' ? 'E-mail copiado' : 'Copiar e-mail'}
           </button>
-          <a className="button button-ghost" href={profile.github} target="_blank" rel="noreferrer">
+          <a className="button button-secondary" href={profile.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
-          <a className="button button-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
+          <a className="button button-secondary" href={profile.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
         </div>

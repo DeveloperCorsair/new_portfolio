@@ -1,4 +1,5 @@
 // Todo o conteúdo do site fica neste arquivo.
+// Para mudar textos, links ou projetos, edite só aqui.
 
 export const profile = {
   name: 'Henrique Moreira Martins',
@@ -6,7 +7,7 @@ export const profile = {
   intro:
     'Desenvolvimento full stack com React e TypeScript na interface, Java e Node.js nos serviços, PostgreSQL nos dados e Docker para rodar tudo junto.',
   email: 'henriquemartins7t@gmail.com',
-  github: 'https://github.com/DeveloperCorsair',
+  github: 'https://github.com/DevoperCorsair',
   linkedin: 'https://www.linkedin.com/in/henriquemm',
 }
 
@@ -23,17 +24,19 @@ export const techs = {
 
 export type TechId = keyof typeof techs
 
-export interface Sprint {
+export interface SoftSkill {
   name: string
-  focus: string
-  actions: string[]
-  skills: string[]
-  growth: string
+  /** Em que situação a habilidade foi usada no projeto. */
+  usage: string
+  /** Como era no começo. */
+  before: string
+  /** O que mudou ao longo do projeto. */
+  after: string
 }
 
 export interface Journey {
   role: string
-  sprints: Sprint[]
+  skills: SoftSkill[]
 }
 
 export interface Project {
@@ -43,7 +46,7 @@ export interface Project {
   summary: string
   details: string[]
   stack: TechId[]
-  /** Atuação e evolução por sprint. */
+  /** Atuação e soft skills no projeto (opcional). */
   journey?: Journey
   /** Preencha com a URL para o botão de código aparecer. */
   repo?: string
@@ -55,7 +58,7 @@ export const projects: Project[] = [
   {
     id: 'motoristas',
     title: 'Gestão de motoristas e viagens',
-    context: 'API (Apredizagem por Projetos Integradores). Projeto acadêmico em equipe',
+    context: 'Projeto acadêmico em equipe',
     summary:
       'Sistema que importa manifestos de viagem em planilha e os transforma em indicadores sobre o uso e a rentabilidade dos motoristas.',
     details: [
@@ -65,41 +68,51 @@ export const projects: Project[] = [
     stack: ['react', 'typescript', 'spring', 'postgres', 'docker'],
     journey: {
       role: 'Atuei na organização do backlog, na montagem das tarefas no Jira e na estruturação da arquitetura.',
-      sprints: [
+      skills: [
         {
-          name: 'Sprint 1',
-          focus: 'O que aconteceu nessa sprint',
-          actions: [
-            'Iniciei como parte do time de desenvolvimento, interagindo com o Scrum Master e os outros Devs para estimarmos com precisão cada task que seria feita na sprint.',
-            'Sempre promovendo uma maior interação entre todos os papéis do Scrum, que estavam bem dispersos nessa sprint.',
-            'Para que assim todos podessem ter uma maior noção das dificuldades e atual situação de cada um.',
-            'A primeira entrega ficou abaixo do esperado, com histórias de usuário sem concluir.',
-            'Parti para uma revisão do projeto inteiro, levantando o que estava errado, faltando ou não atendido.',
-          ],
-          skills: ['Autocrítica', 'Visão do todo', 'Comunicação'],
-          growth: 'Passei a tratar os problemas de processo como algo um ponto de partida para mudar a forma de trabalhar. Passando a ter mais interação com cada atividade sendo feita por todos os membros da equipe, auxiliando todos visando não cometemos os mesmos erros de processo que acabaram afetando a entrega da sprint.',
+          name: 'Comunicação escrita',
+          usage:
+            'Escrevi o documento de ajustes do projeto, com as mudanças de processo e de documentação, e montei tarefas no Jira para orientar quem fosse desenvolver.',
+          before:
+            'Uma tarefa ampla, como conectar o dashboard inteiro ao back-end, juntava muita coisa em um único texto e precisou ser quebrada.',
+          after:
+            'Passei a separar as tarefas por front-end e back-end, com contexto, objetivo e critérios de aceite, buscando descrever o funcionamento passo a passo e sem texto genérico.',
         },
         {
-          name: 'Sprint 2',
-          focus: 'Organizar o trabalho do time',
-          actions: [
-            'Escrevi o documento de ajustes, com as mudanças de processo e documentação.',
-            'Detalhei tarefas no Jira com contexto, objetivo e critérios de aceite.',
-            'Com dúvidas ainda sem resposta, segui com as informações disponíveis e deixei as pendências registradas.',
-          ],
-          skills: ['Comunicação escrita', 'Organização', 'Lidar com incertezas'],
-          growth: 'Saí do diagnóstico para a ação, transformando os problemas em combinados e tarefas claras.',
+          name: 'Organização e planejamento',
+          usage:
+            'Organizei o backlog em histórias de usuário e tarefas, considerando prioridades e dependências entre elas.',
+          before:
+            'A primeira entrega ficou abaixo do esperado, com histórias de usuário que não foram concluídas.',
+          after:
+            'Passei a buscar o planejamento fechado com antecedência e a cobrir lacunas com tarefas específicas, como cadastro de usuários, configurações e histórico de importações.',
         },
         {
-          name: 'Sprint 3',
-          focus: 'Antecipar lacunas e refinar',
-          actions: [
-            'Busquei fechar o planejamento logo no início, evitando histórias novas no meio da sprint.',
-            'Retirei do planejamento uma história que não tinha dados do cliente para ser feita.',
-            'Cobri lacunas com tarefas avulsas e cobrei descrições passo a passo, sem texto genérico.',
-          ],
-          skills: ['Planejamento', 'Tomada de decisão', 'Atenção aos detalhes'],
-          growth: 'Passei a prever o que faltaria e a decidir o que entrava ou saía do escopo.',
+          name: 'Senso crítico',
+          usage:
+            'Revisei o projeto para identificar o que estava errado, faltando ou não atendido.',
+          before:
+            'Os problemas ficaram evidentes depois da primeira entrega, quando já tinham afetado o resultado.',
+          after:
+            'Transformei a revisão em mudanças concretas, como padrões de branch e commit e revisão obrigatória de pull requests, e passei a questionar a qualidade das próprias tarefas.',
+        },
+        {
+          name: 'Lidar com incertezas',
+          usage:
+            'Várias regras do sistema dependiam de respostas que demoravam a chegar, o que travava o desenvolvimento.',
+          before:
+            'Sem definição sobre regras e cálculos, era difícil saber como descrever o que precisava ser feito.',
+          after:
+            'Passei a avançar com as informações disponíveis, deixando as dúvidas registradas e revisando as tarefas quando as definições chegavam.',
+        },
+        {
+          name: 'Tomada de decisão',
+          usage:
+            'Participei de escolhas sobre o escopo e a arquitetura, como o que manter no planejamento e como dividir os serviços.',
+          before:
+            'Havia dúvidas em aberto sobre a divisão dos serviços e sobre histórias que se sobrepunham.',
+          after:
+            'Passei a decidir considerando o escopo e os dados disponíveis: mantive separadas histórias com objetivos diferentes e retirei do planejamento uma que não tinha dados do cliente.',
         },
       ],
     },

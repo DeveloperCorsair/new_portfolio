@@ -1,5 +1,5 @@
 import { projects, techs, type Project } from '../data/portfolio'
-import { SprintJourney } from './SprintJourney'
+import { SoftSkills } from './SoftSkills'
 
 export function Projects() {
   // Projetos com "journey" aparecem em destaque; os demais, em grade.
@@ -22,7 +22,7 @@ export function Projects() {
               <ProjectExtras project={project} />
             </div>
           </div>
-          {project.journey && <SprintJourney journey={project.journey} />}
+          {project.journey && <SoftSkills journey={project.journey} />}
         </article>
       ))}
 
